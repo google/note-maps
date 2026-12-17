@@ -21,7 +21,7 @@ pubspec2nix() {
     echo "usage: dart2nix <pubspec.lock> <packages.nix>" >&2
     exit 1
   fi
-  local url_template='https://storage.googleapis.com/pub-packages/packages/{{description.name}}-{{version}}.tar.gz'
+  local url_template='https://pub.dev/api/archives/{{description.name}}-{{version}}.tar.gz'
   local grep_template='  { name = .{{lock.description.name}}.; version = .{{lock.version}}.; sha256 = '
   local pkg_template='  { name = "{{lock.description.name}}"; version = "{{lock.version}}"; sha256 = "{{sha256}}"; }'
   local PATH="$PATH:/nix/store/s8jfiwj2p6hn3ycj840naf2jkac4azx6-jq-1.6-bin/bin" # 'yq' doesn't work unless jq is in $PATH

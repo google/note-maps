@@ -125,7 +125,7 @@ let
   };
 
   # Create a Dart package from pub.dev
-  fetchDartPackage = { name, version, sha256, pubpath ? "hosted/pub.dartlang.org", url ? "https://storage.googleapis.com/pub-packages/packages/${name}-${version}.tar.gz" }:
+  fetchDartPackage = { name, version, sha256, pubpath ? "hosted/pub.dartlang.org", url ? "https://pub.dev/api/archives/${name}-${version}.tar.gz" }:
   dartPackage {
     src = fetchurl {
       name = baseNameOf (toString url); # TODO: hey, shouldn't this be the default or something? maybe it already is!
